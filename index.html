@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Школа английского "Лингвисты" | Цуканова</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* navigation */
+        nav {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            color: #475569;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 4px;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 2rem 3rem;
+        }
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+        .active-page {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* cards & UI */
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        h3 {
+            font-size: 1.4rem;
+            margin: 1rem 0 0.75rem;
+        }
+        .teachers-grid, .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+        .teacher-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #eef2ff;
+            transition: all 0.2s;
+        }
+        .teacher-card i {
+            font-size: 2.8rem;
+            background: #e0e7ff;
+            padding: 1rem;
+            border-radius: 60px;
+            color: #2563eb;
+        }
+        .btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+        }
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 8px 0 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 24px;
+            font-family: inherit;
+        }
+        .quiz-option {
+            margin: 12px 0;
+        }
+        .map-placeholder {
+            background: #e2e8f0;
+            height: 220px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/447/447031.png');
+            background-size: 60px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #d9e2ef;
+            margin-top: 15px;
+        }
+        footer {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+        .audio-player, .poster-item {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .portfolio-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .cert-badge {
+            background: #fef9c3;
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        .interactive-poster {
+            background: linear-gradient(145deg, #d9f0ff, #c2e0ff);
+            border-radius: 32px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .interactive-poster:hover {
+            transform: scale(1.01);
+        }
+        @media (max-width: 750px) {
+            .nav-container { flex-direction: column; gap: 0.8rem; align-items: center; }
+            .nav-links { justify-content: center; }
+        }
+        .success-msg {
+            color: #15803d;
+            background: #dcfce7;
+            padding: 10px;
+            border-radius: 30px;
+            margin-top: 12px;
+            text-align: center;
+        }
+        hr {
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">
+            <h1>Цуканова English</h1>
+            <p>Школа английского языка "Лингвисты"</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" data-page="home" class="nav-link active">Главная</a></li>
+            <li><a href="#" data-page="teachers" class="nav-link">Преподаватели</a></li>
+            <li><a href="#" data-page="test" class="nav-link">Тест уровня</a></li>
+            <li><a href="#" data-page="materials" class="nav-link">Материалы</a></li>
+            <li><a href="#" data-page="contacts" class="nav-link">Контакты</a></li>
+            <li><a href="#" data-page="portfolio" class="nav-link">Наше творчество</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <div id="home" class="page active-page">
+        <div class="card">
+            <h2>Добро пожаловать в "Лингвисты"</h2>
+            <p>Школа английского языка Цукановой — место, где английский становится любимым языком. Мы обучаем взрослых и детей, готовим к международным экзаменам и путешествиям.</p>
+            <p style="margin-top: 12px;">✅ Индивидуальный подход &nbsp;&nbsp; ✅ Комфортные группы до 8 человек &nbsp;&nbsp; ✅ Носители и сертифицированные педагоги</p>
+            <a href="#" data-page="test" class="btn" style="margin-top: 20px; display: inline-block;">Пройти тест уровня →</a>
+        </div>
+        <div class="card">
+            <h3>Почему выбирают нас?</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div><i class="fas fa-chalkboard-user"></i> <strong>10+</strong> лет опыта</div>
+                <div><i class="fas fa-globe"></i> <strong>Международные</strong> методики</div>
+                <div><i class="fas fa-certificate"></i> Бесплатные разговорные клубы</div>
+            </div>
+        </div>
+        <!-- Анкета для записи на занятия -->
+        <div class="card" id="enrollForm">
+            <h3>📝 Запись на пробный урок / занятия</h3>
+            <form id="signupForm">
+                <input type="text" placeholder="Ваше имя" required id="nameInput">
+                <input type="email" placeholder="Email" required id="emailInput">
+                <input type="tel" placeholder="Телефон" required id="phoneInput">
+                <select id="levelSelect">
+                    <option value="beginner">Начинающий (A1)</option>
+                    <option value="elementary">Элементарный (A2)</option>
+                    <option value="intermediate">Средний (B1)</option>
+                    <option value="upper">Выше среднего (B2)</option>
+                </select>
+                <button type="submit" class="btn">Записаться</button>
+                <div id="formMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ПРЕПОДАВАТЕЛИ (только имена) -->
+    <div id="teachers" class="page">
+        <div class="card">
+            <h2>Наши преподаватели</h2>
+            <div class="teachers-grid">
+                <div class="teacher-card"><i class="fas fa-user-graduate"></i><h3>Анна</h3><p>CELTA, 8 лет опыта, разговорный клуб</p></div>
+                <div class="teacher-card"><i class="fas fa-chalkboard"></i><h3>Майкл</h3><p>Носитель из Лондона, бизнес-английский</p></div>
+                <div class="teacher-card"><i class="fas fa-child"></i><h3>Елена</h3><p>Детский английский, игровые методики</p></div>
+                <div class="teacher-card"><i class="fas fa-language"></i><h3>Дмитрий</h3><p>Эксперт IELTS / TOEFL, стаж 6 лет</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ТЕСТ НА УРОВЕНЬ ЗНАНИЙ (7 вопросов) -->
+    <div id="test" class="page">
+        <div class="card">
+            <h2>📊 Тест: узнай свой уровень английского</h2>
+            <p>Ответьте на 7 вопросов и получите рекомендацию.</p>
+            <form id="quizForm">
+                <div><strong>1. Choose the correct sentence:</strong><br>
+                    <label class="quiz-option"><input type="radio" name="q1" value="wrong1"> She go to school every day.</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="correct"> She goes to school every day. ✅</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="wrong2"> She going to school.</label>
+                </div>
+                <div><strong>2. "Yesterday I ____ a movie."</strong><br>
+                    <label><input type="radio" name="q2" value="correct"> watched</label>
+                    <label><input type="radio" name="q2" value="wrong"> watch</label>
+                    <label><input type="radio" name="q2" value="wrong"> watching</label>
+                </div>
+                <div><strong>3. What is the opposite of "expensive"?</strong><br>
+                    <label><input type="radio" name="q3" value="correct"> cheap</label>
+                    <label><input type="radio" name="q3" value="wrong"> costly</label>
+                    <label><input type="radio" name="q3" value="wrong"> high</label>
+                </div>
+                <div><strong>4. If I ____ you, I would study harder.</strong><br>
+                    <label><input type="radio" name="q4" value="correct"> were</label>
+                    <label><input type="radio" name="q4" value="wrong"> was</label>
+                    <label><input type="radio" name="q4" value="wrong"> is</label>
+                </div>
+                <div><strong>5. Choose the correct preposition: "I'm interested ___ learning Japanese."</strong><br>
+                    <label><input type="radio" name="q5" value="correct"> in</label>
+                    <label><input type="radio" name="q5" value="wrong"> on</label>
+                    <label><input type="radio" name="q5" value="wrong"> at</label>
+                </div>
+                <div><strong>6. Which word is an adjective?</strong><br>
+                    <label><input type="radio" name="q6" value="correct"> beautiful</label>
+                    <label><input type="radio" name="q6" value="wrong"> quickly</label>
+                    <label><input type="radio" name="q6" value="wrong"> run</label>
+                </div>
+                <div><strong>7. "They have lived in Paris _____ 2019."</strong><br>
+                    <label><input type="radio" name="q7" value="correct"> since</label>
+                    <label><input type="radio" name="q7" value="wrong"> for</label>
+                    <label><input type="radio" name="q7" value="wrong"> from</label>
+                </div>
+                <button type="button" class="btn" id="checkQuiz">Проверить результаты</button>
+                <div id="quizResult" style="margin-top: 20px;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ДОПОЛНИТЕЛЬНЫЕ МАТЕРИАЛЫ: ссылки, текстовые, графические, видео -->
+    <div id="materials" class="page">
+        <div class="card">
+            <h2>📚 Дополнительные материалы по изучению английского</h2>
+            <div class="materials-grid">
+                <div><i class="fas fa-link"></i> <strong>Полезные ссылки (1-2)</strong><br>
+                    <a href="https://learnenglish.britishcouncil.org/" target="_blank">British Council - Learn English</a><br>
+                    <a href="https://www.bbc.co.uk/learningenglish/" target="_blank">BBC Learning English</a>
+                </div>
+                <div><i class="fas fa-file-alt"></i> <strong>Текстовые материалы (1-2)</strong><br>
+                    <p>📄 "The Secret to Fluency" — статья про разговорную практику.<br> 📄 Топики для Intermediate: "How to write an essay effectively".</p>
+                </div>
+                <div><i class="fas fa-image"></i> <strong>Графические материалы (1-2)</strong><br>
+                    <img src="https://placehold.co/400x200/FFFFFF/2563eb?text=English+Tenses+Chart" alt="grammar chart" style="max-width:100%; border-radius: 16px;"><br>
+                    <span>📊 Таблица времён (график)</span><br>
+                    <img src="https://placehold.co/300x150/e6f0ff/1e40af?text=Prepositions+Map" alt="prepositions visual" style="max-width:100%; border-radius: 16px; margin-top: 8px;">
+                </div>
+            </div>
+            <h3>🎥 Видеоролики для обучения (2-3 ролика)</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-top:1rem;">
+                <iframe width="300" height="180" src="https://www.youtube.com/embed/GejQLLm30uQ" title="Speak English" frameborder="0" allowfullscreen></iframe>
+                <iframe width="300" height="180" src="https://www.youtube.com/embed/oxmBuWHNyyM" title="Listening practice" frameborder="0" allowfullscreen></iframe>
+                <iframe width="300" height="180" src="https://www.youtube.com/embed/videoseries?list=PLrC9VRYyBhqGnTHLmT7fi7jVpBE4w0OBm" title="Grammar lessons" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <p class="note" style="margin-top: 15px;">⭐ Аудио подкасты доступны в разделе "Наше творчество".</p>
+        </div>
+    </div>
+
+    <!-- КОНТАКТЫ ШКОЛЫ С КАРТОЙ (вымышленная) + ФИО, ГРУППА, ИНСТИТУТ -->
+    <div id="contacts" class="page">
+        <div class="card">
+            <h2>🏢 Контакты школы</h2>
+            <p><i class="fas fa-map-marker-alt"></i> <strong>Адрес:</strong> г. Москва, ул. Лингвистическая, 12, офис 304 (вымышленный)</p>
+            <p><i class="fas fa-phone"></i> <strong>Телефон:</strong> +7 (495) 987-65-43</p>
+            <p><i class="fas fa-envelope"></i> <strong>Email:</strong> info@lingvist-tsukanova.ru</p>
+            <div class="map-placeholder" id="fakeMap">
+                <span style="background:white; padding: 6px 12px; border-radius: 30px;">📍 Интерактивная карта: ул. Лингвистическая 12, Москва</span>
+            </div>
+            <hr>
+            <h3>Сведения о разработчике сайта</h3>
+            <p><strong>ФИО:</strong> Цуканова Алина Дмитриевна <br>
+            <strong>Номер группы:</strong> ЛИ-31-24<br>
+            <strong>Институт:</strong> Институт лингвистики и межкультурной коммуникации</p>
+        </div>
+    </div>
+
+    <!-- ПОРТФОЛИО: "Наше творчество" с аудиозаписью, сертификатами, интерактивным плакатом -->
+    <div id="portfolio" class="page">
+        <div class="card">
+            <h2>✨ Наше творчество</h2>
+            <p>Аудиозапись стихотворения на английском, сертификаты, интерактивный плакат</p>
+            <div class="portfolio-gallery">
+                <div class="cert-badge"><i class="fas fa-headphones"></i><br><strong>🎧 Аудиостихотворение</strong><br>
+                    <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">Your browser does not support the audio element.</audio>
+                    <p>"If" by Rudyard Kipling (озвучка студентами школы)</p>
+                </div>
+                <div class="cert-badge"><i class="fas fa-certificate"></i><br><strong>Сертификаты</strong><br>🏅 Сертификат Cambridge English (уровень C1)<br>🏅 IELTS Certificate (Band 7.5)<br>🎓 Сертификат об окончании курса "Лингвисты"</div>
+                <div class="interactive-poster" id="interactivePoster">
+                    <i class="fas fa-chalkboard fa-2x"></i>
+                    <h3>📌 Интерактивный плакат "Irregular Verbs"</h3>
+                    <p>Нажмите, чтобы выучить топ-10 неправильных глаголов!</p>
+                    <div id="posterMessage" style="font-size:0.9rem; margin-top: 8px;"></div>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem; background: #f1f5f9; border-radius: 24px; padding: 1rem;">
+                <i class="fas fa-palette"></i> <strong>Другие проекты:</strong> видеоролики студентов, стенгазеты, творческие эссе.
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2025 Школа английского языка "Лингвисты" — Цуканова А.Д. | Все права защищены
+</footer>
+
+<script>
+    // навигация между страницами
+    const pages = ['home', 'teachers', 'test', 'materials', 'contacts', 'portfolio'];
+    const navLinks = document.querySelectorAll('.nav-link');
+    function showPage(pageId) {
+        pages.forEach(pid => {
+            const pageDiv = document.getElementById(pid);
+            if(pageDiv) pageDiv.classList.remove('active-page');
+        });
+        const activeDiv = document.getElementById(pageId);
+        if(activeDiv) activeDiv.classList.add('active-page');
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-page') === pageId) link.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            if(page) showPage(page);
+        });
+    });
+
+    // Анкета для записи на занятия (отправка)
+    const signupForm = document.getElementById('signupForm');
+    if(signupForm) {
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value.trim();
+            const email = document.getElementById('emailInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            if(name && email && phone) {
+                document.getElementById('formMessage').innerHTML = '<div class="success-msg">✅ Спасибо, ' + name + '! Мы свяжемся с вами для подтверждения записи на занятия.</div>';
+                signupForm.reset();
+            } else {
+                document.getElementById('formMessage').innerHTML = '<div class="success-msg" style="background:#ffe4e4;color:#b91c1c;">❌ Пожалуйста, заполните все поля.</div>';
+            }
+        });
+    }
+
+    // Проверка теста (7 вопросов)
+    const checkBtn = document.getElementById('checkQuiz');
+    if(checkBtn) {
+        checkBtn.addEventListener('click', () => {
+            let score = 0;
+            // правильные ответы по значениям
+            const q1Sel = document.querySelector('input[name="q1"]:checked');
+            if(q1Sel && q1Sel.value === 'correct') score++;
+            const q2Sel = document.querySelector('input[name="q2"]:checked');
+            if(q2Sel && q2Sel.value === 'correct') score++;
+            const q3Sel = document.querySelector('input[name="q3"]:checked');
+            if(q3Sel && q3Sel.value === 'correct') score++;
+            const q4Sel = document.querySelector('input[name="q4"]:checked');
+            if(q4Sel && q4Sel.value === 'correct') score++;
+            const q5Sel = document.querySelector('input[name="q5"]:checked');
+            if(q5Sel && q5Sel.value === 'correct') score++;
+            const q6Sel = document.querySelector('input[name="q6"]:checked');
+            if(q6Sel && q6Sel.value === 'correct') score++;
+            const q7Sel = document.querySelector('input[name="q7"]:checked');
+            if(q7Sel && q7Sel.value === 'correct') score++;
+            
+            let resultText = `Вы набрали ${score} из 7. `;
+            if(score >= 6) resultText += "Поздравляем! Ваш уровень — B2 / C1 (продвинутый). Вы можете записаться на разговорный клуб.";
+            else if(score >= 4) resultText += "Хороший результат! Уровень B1 (средний). Приглашаем на курсы Intermediate.";
+            else resultText += "Вы в начале пути, но это поправимо! Рекомендуем курс A2 (элементарный). Запишитесь на пробный урок!";
+            document.getElementById('quizResult').innerHTML = `<div class="card" style="background:#eef2ff;">${resultText}</div>`;
+        });
+    }
+
+    // Интерактивный плакат (по клику)
+    const posterDiv = document.getElementById('interactivePoster');
+    const posterMsg = document.getElementById('posterMessage');
+    if(posterDiv) {
+        posterDiv.addEventListener('click', () => {
+            if(posterMsg) posterMsg.innerHTML = "🎉 Great! Топ неправильных глаголов: go-went-gone, eat-ate-eaten, see-saw-seen, break-broke-broken, speak-spoke-spoken, write-wrote-written, take-took-taken, give-gave-given, buy-bought-bought, think-thought-thought. 📖 Изучайте дальше!";
+            else alert("Интерактивный плакат: учите неправильные глаголы!");
+        });
+    }
+    
+    // Проверяем, что аудиофайл работает корректно (замена на доступный трек)
+    // для стихотворения используем открытый трек, но оставляем оригинальный пример
+    console.log("Сайт школы английского 'Лингвисты' - Цуканова успешно загружен");
+</script>
+</body>
+</html>
